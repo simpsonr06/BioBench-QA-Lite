@@ -1,0 +1,83 @@
+{
+  "task_id": "BIO-002",
+  "domain": "Molecular biology / sequence analysis",
+  "task": "For the DNA sequence ACGTACGT, calculate the GC percentage. Show the numerator, denominator and final percentage to two decimal places.",
+  "generated_at_utc": "2026-12-04T08:18:15.909692+00:00",
+  "final_decision": "APPROVED",
+  "decision_explanation": {
+    "decision": "APPROVED",
+    "rationale": "All automated structural, rubric, and deterministic verification checks passed. Human scientific review remains required for domain validity.",
+    "critical_defects": [],
+    "major_defects": []
+  },
+  "quality_dimensions": {
+    "structural_completeness_score": 100,
+    "structural_score_scope": "Schema and field completeness only; does not measure scientific correctness.",
+    "rubric_validity": {
+      "is_valid": true,
+      "has_sufficient_granularity": true,
+      "calculated_total_points": 6,
+      "total_points_matches": null
+    },
+    "reference_verification_status": "PASS",
+    "scientific_review_status": "PENDING_HUMAN_EXPERT_REVIEW"
+  },
+  "automated_checks": {
+    "structural_checks": {
+      "has_task_id": true,
+      "has_domain": true,
+      "clear_task_statement": true,
+      "has_reference_answer": true,
+      "has_scoring_rubric": true,
+      "rubric_has_valid_points": true,
+      "has_reproducible_input": true
+    },
+    "rubric_validation": {
+      "is_valid": true,
+      "has_rubric": true,
+      "all_points_valid": true,
+      "has_sufficient_granularity": true,
+      "criteria_count": 3,
+      "valid_criteria_count": 3,
+      "calculated_total_points": 6,
+      "declared_total_points": null,
+      "total_points_matches": null,
+      "granularity_note": null,
+      "issues": []
+    },
+    "reference_verification": {
+      "status": "PASS",
+      "actual": {
+        "gc_count": 4,
+        "length": 8,
+        "gc_percent": 50.0
+      },
+      "expected": {
+        "gc_count": 4,
+        "length": 8,
+        "gc_percent": 50.0
+      }
+    }
+  },
+  "defects": [
+    {
+      "category": "Weak scoring rubric",
+      "severity": "Informational",
+      "description": "Optional improvement: 'total_points' is not explicitly declared; calculated total is 6.",
+      "why_it_matters": "Declaring 'total_points' enables explicit arithmetic cross-checking during benchmark ingestion.",
+      "recommendation": "Optionally add '\"total_points\": 6' to the task record."
+    }
+  ],
+  "human_review": {
+    "human_review_required": true,
+    "automated_checks_establish_scientific_correctness": false,
+    "scientific_review_status": "PENDING_HUMAN_EXPERT_REVIEW",
+    "scope_note": "Automated checks only evaluate schema completeness, rubric arithmetic, DNA symbol validity, and simple deterministic GC-content calculations. They do not establish scientific correctness or clinical validity.",
+    "judgements_required": [
+      "Verify that the biological premise and terminology are scientifically accurate.",
+      "Confirm that the reference answer reflects current domain consensus.",
+      "Assess whether the scoring rubric weights the most scientifically meaningful steps."
+    ]
+  },
+  "review_notes": "Clear task; asks for intermediate reasoning and a reproducible calculation."
+}

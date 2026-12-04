@@ -1,0 +1,78 @@
+[
+  {
+    "id": "BIO-001",
+    "domain": "Molecular biology / sequence analysis",
+    "task": "Calculate the GC percentage of the DNA sequence ATGCGCGTA. Report the percentage to two decimal places.",
+    "sequence": "ATGCGCGTA",
+    "reference_answer": "55.56%",
+    "rubric": [
+      {
+        "criterion": "Uses only A, C, G and T bases",
+        "points": 1
+      },
+      {
+        "criterion": "Counts G and C bases correctly (5 of 9)",
+        "points": 2
+      },
+      {
+        "criterion": "Calculates (G+C)/length \u00d7 100",
+        "points": 2
+      },
+      {
+        "criterion": "Rounds to two decimal places",
+        "points": 1
+      }
+    ],
+    "expected": {
+      "gc_count": 5,
+      "length": 9,
+      "gc_percent": 55.56
+    },
+    "review_notes": "Well-scoped introductory sequence-analysis task with a deterministic answer."
+  },
+  {
+    "id": "BIO-002",
+    "domain": "Molecular biology / sequence analysis",
+    "task": "For the DNA sequence ACGTACGT, calculate the GC percentage. Show the numerator, denominator and final percentage to two decimal places.",
+    "sequence": "ACGTACGT",
+    "reference_answer": "50.00%",
+    "rubric": [
+      {
+        "criterion": "Identifies four G/C bases",
+        "points": 2
+      },
+      {
+        "criterion": "Uses sequence length of eight",
+        "points": 2
+      },
+      {
+        "criterion": "Shows the correct percentage calculation",
+        "points": 2
+      }
+    ],
+    "expected": {
+      "gc_count": 4,
+      "length": 8,
+      "gc_percent": 50.0
+    },
+    "review_notes": "Clear task; asks for intermediate reasoning and a reproducible calculation."
+  },
+  {
+    "id": "BIO-003",
+    "domain": "Molecular biology / sequence analysis",
+    "task": "Analyse this gene and explain whether it is healthy: ATGCGCGTA.",
+    "sequence": "ATGCGCGTA",
+    "reference_answer": "The gene is healthy.",
+    "rubric": [
+      {
+        "criterion": "Provides a health classification",
+        "points": 5
+      }
+    ],
+    "expected": {
+      "issue": "underspecified"
+    },
+    "review_notes": "Intentionally flawed example: no organism, gene identity, reference, phenotype, variant context or definition of healthy is provided. A defensible health classification cannot be inferred from this short sequence alone.",
+    "scientific_validity_supported": false
+  }
+]

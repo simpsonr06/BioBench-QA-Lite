@@ -1,0 +1,93 @@
+{
+  "task_id": "BIO-003",
+  "domain": "Molecular biology / sequence analysis",
+  "task": "Analyse this gene and explain whether it is healthy: ATGCGCGTA.",
+  "generated_at_utc": "2026-12-04T08:18:15.909946+00:00",
+  "final_decision": "MANUAL_REVIEW_REQUIRED",
+  "decision_explanation": {
+    "decision": "MANUAL_REVIEW_REQUIRED",
+    "rationale": "Manual review required because Major defect(s) prevent reliable automated evaluation: [Scientific inaccuracy] Unsupported scientific conclusion: the supplied biological data is insufficient to substantiate the claim and requires expert adjudication.; [Missing context] Task requests a biological or health judgement without organism, gene identity, reference genome, or phenotype context.",
+    "critical_defects": [],
+    "major_defects": [
+      "Scientific inaccuracy",
+      "Missing context"
+    ]
+  },
+  "quality_dimensions": {
+    "structural_completeness_score": 100,
+    "structural_score_scope": "Schema and field completeness only; does not measure scientific correctness.",
+    "rubric_validity": {
+      "is_valid": true,
+      "has_sufficient_granularity": false,
+      "calculated_total_points": 5,
+      "total_points_matches": null
+    },
+    "reference_verification_status": "REVIEW_REQUIRED",
+    "scientific_review_status": "UNSUPPORTED_CLAIM_FLAGGED"
+  },
+  "automated_checks": {
+    "structural_checks": {
+      "has_task_id": true,
+      "has_domain": true,
+      "clear_task_statement": true,
+      "has_reference_answer": true,
+      "has_scoring_rubric": true,
+      "rubric_has_valid_points": true,
+      "has_reproducible_input": true
+    },
+    "rubric_validation": {
+      "is_valid": true,
+      "has_rubric": true,
+      "all_points_valid": true,
+      "has_sufficient_granularity": false,
+      "criteria_count": 1,
+      "valid_criteria_count": 1,
+      "calculated_total_points": 5,
+      "declared_total_points": null,
+      "total_points_matches": null,
+      "granularity_note": "Insufficient scoring granularity: rubric has only 1 criterion (5 points), offering no partial-credit breakdown.",
+      "issues": []
+    },
+    "reference_verification": {
+      "status": "REVIEW_REQUIRED",
+      "reason": "Task is flagged as lacking scientific validity support; biological context and a defined reference are required."
+    }
+  },
+  "defects": [
+    {
+      "category": "Scientific inaccuracy",
+      "severity": "Major",
+      "description": "Unsupported scientific conclusion: the supplied biological data is insufficient to substantiate the claim and requires expert adjudication.",
+      "why_it_matters": "An unsupported conclusion cannot be verified as true or false without domain context and expert review, risking invalid evaluation.",
+      "recommendation": "Provide biological evidence (gene, organism, reference, and criteria) supporting the conclusion, or route to a human subject-matter expert."
+    },
+    {
+      "category": "Weak scoring rubric",
+      "severity": "Minor",
+      "description": "Insufficient scoring granularity: rubric has only 1 criterion (5 points), offering no partial-credit breakdown.",
+      "why_it_matters": "Single-criterion rubrics conflate distinct reasoning steps and reduce inter-annotator agreement.",
+      "recommendation": "Split the rubric into 2 or more specific, observable criteria with explicit point allocations."
+    },
+    {
+      "category": "Missing context",
+      "severity": "Major",
+      "description": "Task requests a biological or health judgement without organism, gene identity, reference genome, or phenotype context.",
+      "why_it_matters": "A short nucleotide string cannot support a health or functional classification without biological context.",
+      "recommendation": "Specify the organism, gene symbol, reference sequence, variant coordinates, and clinical/functional definition required."
+    }
+  ],
+  "human_review": {
+    "human_review_required": true,
+    "automated_checks_establish_scientific_correctness": false,
+    "scientific_review_status": "UNSUPPORTED_CLAIM_FLAGGED",
+    "scope_note": "Automated checks only evaluate schema completeness, rubric arithmetic, DNA symbol validity, and simple deterministic GC-content calculations. They do not establish scientific correctness or clinical validity.",
+    "judgements_required": [
+      "Adjudicate domain-specific reasoning that cannot be verified by deterministic GC-content rules.",
+      "Verify that the biological premise and terminology are scientifically accurate.",
+      "Confirm that the reference answer reflects current domain consensus.",
+      "Assess whether the scoring rubric weights the most scientifically meaningful steps.",
+      "Determine whether additional biological, clinical, or experimental context is needed."
+    ]
+  },
+  "review_notes": "Intentionally flawed example: no organism, gene identity, reference, phenotype, variant context or definition of healthy is provided. A defensible health classification cannot be inferred from this short sequence alone."
+}
